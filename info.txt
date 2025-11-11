@@ -1,0 +1,28 @@
+backend:
+server.js == index.js
+
+Database:
+Mongodb Atlas
+mongodb+srv://ruchitakamble0405_db_user:eUZ7AIuKQI5wqPnf@cluster0.nanhimu.mongodb.net/?appName=Cluster0
+
+Dotenv: it is used to keep our configuration secure
+need while uploading code in github
+
+Setup Dotenv:
+npm install Dotenv
+server.js
+import Dotenv
+Dotenv.config()
+
+
+
+package.json:
+start -> for deployment - once code deployed no changes made.
+dev -> for development purpose - code may changed multiple time, so using nodemon no need to restart.
+
+
+Concepts: 
+difference in routes and endpoints?
+
+
+https://www.youtube.com/watch?v=F9gB5b4jgOI
