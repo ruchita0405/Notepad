@@ -1,12 +1,12 @@
-const { RateLimit } = await import('@upstash/ratelimit');
+import { Ratelimit } from '@upstash/ratelimit';
 const { Redis } = await import('@upstash/redis');
 import dotenv from 'dotenv';
 
 
 dotenv.config();
-const ratelimit = new RateLimit({
+const ratelimit = new Ratelimit({
   redis: Redis.fromEnv(),
-  limiter: RateLimit.slidingWindow(10, '20 s'),
+  limiter: Ratelimit.slidingWindow(100, '60 s'),
   analytics: true,
   prefix: '@upstash/ratelimit'
 });

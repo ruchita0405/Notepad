@@ -2,7 +2,8 @@ import ratelimit from '../config/upstash_rateLimit.js';
 
 const rateLimiter = async (req, res, next) => {
     try{
-        // Use a unique identifier for rate limiting (IP address is common)
+        // Use a unique identifier for rate limiting (IP address is common), basically per user basis, so there may be username, user id as unique identifier
+        // currently has applied rate limit as per ip address
         const identifier = req.ip || 'anonymous';
         const { success, limit, reset, remaining } = await ratelimit.limit(identifier);
         

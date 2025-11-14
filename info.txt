@@ -1,4 +1,4 @@
-backend:
+Backend:
 server.js == index.js
 
 Database:
@@ -14,15 +14,38 @@ server.js
 import Dotenv
 Dotenv.config()
 
-
-
 package.json:
 start -> for deployment - once code deployed no changes made.
 dev -> for development purpose - code may changed multiple time, so using nodemon no need to restart.
 
-
 Concepts: 
 difference in routes and endpoints?
+middleware
+upstash, redis, ratelimit
+module es6, commonjs conflict
+
+middleware - helps to access req.body
+why needed -> 
+1. authentication check, if user is authenticated. 
+2. Rate limiting - protect server from getting overwhelmed. status code 429 - TOO MANY REQUEST
+
+Upstash - 
+npm install @upstash/ratelimit@2.0.5 @upstash/redis@1.34.9
+
+React:
+npm create vite@latest (looks like this has some fancy command features)
+react-router-dom == react-router(in modern version)
+
+Styling:
+react hot toast for styling
+tailwind css - version 3(v3.4) specifically for vite
+npm install -D tailwindcss@3 postcss autoprefixer
+npx tailwindcss init -p
+daisyui - tailwind css library - theme used 'abyss'
+packages - axios, lucide-react(for icon)
+
+Make API of react allow request from localhost:3000 - CORS blocks it
+if rate limit reached, Cors block request coming from 5172 port to server
 
 
 https://www.youtube.com/watch?v=F9gB5b4jgOI
